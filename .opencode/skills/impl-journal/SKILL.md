@@ -57,22 +57,26 @@ rests on a verdict states the finding itself, never a path to it.
 
 ## Execution log
 
-A `task-graph` apply also journals time: every dispatch of a node gets one row in `## Execution
-log`, holding the node id, its agent, the start and end timestamps, and the minutes spent.
+Every run journals time: each dispatch gets one row in `## Execution log`, holding the node or task
+id, its agent, the start and end timestamps, and the minutes spent. A `task-graph` apply logs every
+node dispatch; a `code` run logs every task owner, gate and fix round, and its own plan and close.
 
+- `Node` holds the node id under a `task-graph` apply, and the task id (`T1`) or a phase label
+  (`plan`, `review`, `fix`, `commit`) under a `code` run.
 - Timestamps are the literal output of `date '+%Y-%m-%d %H:%M:%S %Z (%z)'`, printed when the
-  dispatch starts and again when its tasks are marked.
+  dispatch starts and again when it finishes — under a `code` run, at the dispatch and at that
+  task's report. Never reconstruct one afterwards: a row whose start was not captured reads
+  `not captured`.
 - Minutes are end minus start, in whole minutes, rounded to the nearest; anything under half a
   minute is `0`.
-- A fix-round resume is a new dispatch: its own row, same node id. Parallel dispatches each keep
-  their own row.
-- When every node is done, append a `Total` row and print `total: <minutes>`. Its `Minutes` cell is
-  the sum of every dispatch's minutes; its timestamp cells hold the earliest start and the latest
-  end.
+- A fix-round resume is a new dispatch: its own row, same node or task id. Parallel dispatches each
+  keep their own row.
+- When every node or task is done, append a `Total` row and print `total: <minutes>`. Its `Minutes`
+  cell is the sum of every dispatch's minutes; its timestamp cells hold the earliest start and the
+  latest end.
 - The log is not a decision: it carries no `D` id and never replaces the marker on the task line.
-
-A `code` run has no execution log — its unit is the change unit, recorded in `Applies`. The table
-is append-only, like the rest of the file.
+  Under a `code` run it shows time spent, never what shipped — that stays in `Applies`.
+- The table is append-only, like the rest of the file.
 
 ## Ids
 
