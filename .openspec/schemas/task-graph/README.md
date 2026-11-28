@@ -65,6 +65,17 @@ reads `tasks.md`.
 `design.md` carries the project's design rules, not just the upstream headings. Required sections:
 
 - Context, Goals / Non-Goals
+- Surfaces — one row per boundary the change adds, modifies or removes, with columns `Project`,
+  `Surface`, `Kind`, `Entry point`, `Change` and `Proves`. Kinds are `endpoint | event | job | cli`
+  for a backend and `page | view | component | screen` for a client. Entry point is per kind: route
+  registration plus handler or consumer, route definition plus page, view or screen file, the scheduler
+  or CLI entry that registers a job or command, or a component's own file - then only components
+  whose props, state or behavior change. A client row names the backend surface or store it reads
+  when that wiring is the change. `Change` is `added | modified | removed`: a removed row keeps
+  `removed` and names its replacement in the `Surface` cell. `Proves` holds `TC-…` ids that must
+  exist in this design's Test scenarios table; an added or modified row cites at least one, a
+  removed row may cite none. Payload, prop and schema shapes stay under Shared contracts. When
+  nothing external moves, replace the table with one line: `none — <reason>`
 - Flow — mermaid when a flow, schema or state changes; IDE-safe types only (flowchart,
   sequenceDiagram, stateDiagram-v2, erDiagram), quoted labels, no `;`/`#`, never `end` as an id
 - Decisions

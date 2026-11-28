@@ -12,6 +12,25 @@
 **Non-Goals:**
 <!-- What is explicitly out of scope -->
 
+## Surfaces
+
+<!-- Top-down from the boundaries this change moves, before any mechanism. One row per boundary
+     added, modified or removed. Entry point is per kind: route registration plus handler or
+     consumer; route definition plus page, view or screen file; the scheduler or CLI entry that
+     registers a job or command; a component's own file - then only components whose props, state or
+     behavior change. A client row names the backend surface or store it reads when that wiring is
+     the change. Change is added, modified or removed; a removed row keeps `removed` and names its
+     replacement in the Surface cell. Proves holds `TC-…` ids that must exist in this design's Test
+     scenarios table; an added or modified row cites at least one, a removed row may cite none.
+     Payload, prop and schema shapes stay under Shared contracts. When nothing external moves,
+     replace the table with one line: `none — <reason>`. -->
+
+| Project | Surface | Kind | Entry point | Change | Proves |
+|---|---|---|---|---|---|
+| <!-- project --> | <!-- surface --> | <!-- endpoint --> | <!-- route registration plus handler --> | <!-- added --> | <!-- TC-… --> |
+| <!-- project --> | <!-- surface --> | <!-- page --> | <!-- route definition plus page file --> | <!-- modified --> | <!-- TC-… --> |
+| <!-- project --> | <!-- old surface → replacement --> | <!-- component --> | <!-- src/components/ExportButton.tsx --> | <!-- removed --> | <!-- TC-… --> |
+
 ## Flow
 
 <!-- Mermaid diagram when a flow, schema or state changes. Only flowchart, sequenceDiagram,

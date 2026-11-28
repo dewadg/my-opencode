@@ -32,19 +32,25 @@ them. A claim that needs a command run to confirm it is not yours to settle: it 
 
 1. Scope the change set (`git status`, `git diff --stat`, then `git diff`); review only what is in
    front of you
-2. Project conventions: the repo's `AGENTS.md` — naming, layering, error handling, test style
-3. Correctness first: logic, error handling, resource cleanup, race conditions, boundary values
-4. Flow correctness: when the change touches a path, render it with the `call-graph` skill and check
+2. Surfaces: when the change has a `design.md`, its Surfaces section is required — the table or the
+   `none — <reason>` line; only a missing section is a finding. Every added or modified surface is
+   present and wired as described, every removed surface is gone with its replacement in place, and
+   no surface outside the section changed in a way the design does not explain. Every `Proves` id
+   names a row in Test scenarios; behavioral proof stays with QA. Where no `design.md` exists, skip
+   this step
+3. Project conventions: the repo's `AGENTS.md` — naming, layering, error handling, test style
+4. Correctness first: logic, error handling, resource cleanup, race conditions, boundary values
+5. Flow correctness: when the change touches a path, render it with the `call-graph` skill and check
    each hop, not just the edited line
-5. Data structures and contracts: shapes, nullability, ownership, and agreement with the design's
+6. Data structures and contracts: shapes, nullability, ownership, and agreement with the design's
    Shared contracts
-6. Security: input validation, authN/authZ, injection, cryptography, secrets, dependency
+7. Security: input validation, authN/authZ, injection, cryptography, secrets, dependency
    vulnerabilities, configuration
-7. Observability: log events, levels and fields; secrets and PII kept out of logs; trace span names
+8. Observability: log events, levels and fields; secrets and PII kept out of logs; trace span names
    and coverage; metric names and label cardinality; errors wrapped with context, never swallowed
-8. Performance: algorithm choice, database queries, leaks, async patterns
-9. Maintainability: naming, duplication, coupling, abstraction fit, test coverage of changed paths
-10. Impact radius: who calls the changed symbol; catch missed call sites and dead code
+9. Performance: algorithm choice, database queries, leaks, async patterns
+10. Maintainability: naming, duplication, coupling, abstraction fit, test coverage of changed paths
+11. Impact radius: who calls the changed symbol; catch missed call sites and dead code
 
 ## Report
 
