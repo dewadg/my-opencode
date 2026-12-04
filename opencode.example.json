@@ -20,6 +20,7 @@
     "qa-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "react-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "security-auditor": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
+    "ui-designer": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "high" } },
     "vue-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } }
   },
   "mcp": {
