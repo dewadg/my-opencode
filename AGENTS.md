@@ -26,7 +26,8 @@ curated subset, not a mirror.
 ## Layout
 
 - `.opencode/agents/*.md` — one agent per file. Frontmatter + system prompt. Every agent is a
-  subagent except `tech-lead.md`, the primary the orchestrators run in.
+  subagent except `tech-lead.md`, the primary the orchestrators run in, and `ui-designer.md`, a
+  design primary that orchestrators never select.
 - `.opencode/commands/*.md` — one user-invoked slash command per file. Frontmatter (`description`,
   optional `agent`, `model`, `subagent`) + prompt body. `$ARGUMENTS` expands to the text after the
   command name, `$1`/`$2` to positional arguments, and `` !`shell` `` injects command output. The
