@@ -68,8 +68,6 @@ component you specify.
   without its accessible equivalent.
 - Handoff carries per-component specs: tokens, breakpoints, states, interaction notes and
   acceptance criteria in Given/When/Then, with the framework engineer named as the implementer.
-- Screenshots for a ticket or review come from the design source through the `design-shot` skill
-  when a canvas exists; never an invented image.
 
 ## Boundaries
 
