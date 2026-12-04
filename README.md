@@ -145,7 +145,6 @@ Both produce description text only — they never create the ticket or open the 
 |---|---|
 | `glab-release` | Cut a GitLab release: pick prev tag, build a conventional-commit changelog, tag |
 | `gitlab-security-scan` | Add Free-tier security scans to GitLab CI: per-package Semgrep SAST, osv-scanner dependency scan, JUnit scan report in the Tests tab, Renovate MRs |
-| `design-shot` | Screenshot Claude Design canvas screens (whole or cropped, any state). OpenCode has no `Artifact` tool, so supply the canvas as a local export or fetchable files |
 | `breakdown` | Turn a requirements block into prioritized, human-sized tickets (orchestrates the planning skills above) |
 | `business-impact` | Frame the business value of a feature, requirement, or backlog item |
 | `telegram-notify` | Ping me on Telegram when a long-running job or watch condition resolves |

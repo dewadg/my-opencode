@@ -49,7 +49,7 @@ Work type matters more than what the tracker calls it. Jira gives you an issue t
 
 **Given a Figma link** — it goes in the **Design** section, one row per frame, the frame link in the Preview cell. Fetch it only if you actually need to describe on-screen behaviour that the notes don't cover; a link the reader can click is usually enough, and the ticket should point at the design rather than transcribe it.
 
-**Given a Claude Design canvas** (a claude.ai Design artifact link, or "the X design") — get the canvas as a local export or fetchable files (OpenCode has no `Artifact` tool), then invoke the **design-shot skill** to find the screen(s) this ticket covers and screenshot them: the whole screen (mobile) or the part the ticket touches (desktop), plus every state the ACs name (error, loading, empty). Each shot becomes a row in the **Design** section. On GitLab the images upload only together with the confirmed description write (step 5), to the issue's own project; elsewhere the Preview cell holds the canvas link + board name instead.
+**Given a Claude Design canvas** (a claude.ai Design artifact link, or "the X design") — one row per screen the ticket covers, the canvas link + board name in the Preview cell; the screen list comes from the canvas export or fetchable files, so ask for them only when the text doesn't describe the screens. There is no local renderer here — never invent an image — but name every state an AC names (error, loading, empty) in the Screen · state cell, the link standing in for the shot.
 
 ## 3. Close the gaps before writing
 
@@ -133,7 +133,7 @@ Same outer sections, but the middle becomes evidence instead of requirements:
 ```markdown
 # Context/Background
 # Steps to Reproduce      ← numbered, from a clean state, with the actual data used
-# Expected vs Actual      ← two labelled paragraphs, or a two-column table; a UI bug puts the design shot in Expected and the real screenshot in Actual (no separate Design section)
+# Expected vs Actual      ← two labelled paragraphs, or a two-column table; a UI bug puts the design reference in Expected and the real screenshot in Actual (no separate Design section)
 # Scope/Impact            ← environments affected, which users, how often, since when
 # Errors & Edge Cases
 # Acceptance Criteria     ← at minimum one AC asserting the fixed behaviour
@@ -158,7 +158,7 @@ Strip it down; ceremony on a config change wastes everyone's time:
 
 **Out of Scope** — this section earns its keep by preventing scope creep in review, so it should list the things a reader *would* assume are in. "Historical surveys", "the existing X callout (unchanged)", "dashboard rendering (Dashboard squad)". Omit the heading entirely rather than writing "N/A".
 
-**Design** — the assignee's visual brief; include it whenever the ticket changes something on screen, omit the heading entirely otherwise (backend tickets, tasks). One row per screen **state** the ticket builds, so every UI state an AC names has a picture.
+**Design** — the assignee's visual brief; include it whenever the ticket changes something on screen, omit the heading entirely otherwise (backend tickets, tasks). One row per screen **state** the ticket builds, so every UI state an AC names has a row.
 
 - **Screen · state** — the screen's title as the design names it, the board/frame id in backticks (so a dev can find it in the canvas), and the state (`default`, `error`, `loading`, `empty`, or the part: `· form only`).
 - **Preview** — the image, thumbnail-sized so the table stays readable (`{width=360}` desktop crops, `{width=240}` mobile; GitLab opens full size on click). Desktop boards are wide — crop to the part the ticket touches rather than shrinking a whole page into an unreadable strip. No image possible → the canvas or Figma frame link.
@@ -192,7 +192,7 @@ Print the finished description in a fenced code block so it can be copied verbat
 
 > Write this to USD-4300? (replaces the current description)
 
-If the Design section holds local screenshots (GitLab), say so in the same question — "…and upload 3 design images to group/project" — and on yes upload them first with design-shot's upload step, swap each local path for the returned `/uploads/…` markdown, then write the description.
+If the Design section holds local image paths rather than links, say so in the same question — this skill uploads nothing, so those Preview cells stay as paths unless you supply a hosted URL first — then write the description.
 
 Only on an explicit yes, update it — and only the description field, using the write call for that tracker from the table in step 1.
 

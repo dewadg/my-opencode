@@ -50,8 +50,9 @@ Track steps with a checklist in the note or your reply — a big block has many 
   `glab`/`gh` including comments, linked issues, and parent (comments often hold decisions the
   description never caught up with). Figma link → keep it for the ticket bodies; fetch only if the
   text doesn't describe the screens. Claude Design canvas (a claude.ai Design artifact) → ask for a
-  local export or fetchable files, then invoke the **design-shot skill** to list its screens
-  (`--list`); the screen inventory feeds step 5's FE/mobile tickets.
+  local export or fetchable files and read its screen inventory from `canvas.json`; that list feeds
+  step 5's FE/mobile tickets. There is no local renderer — Preview cells carry the canvas link +
+  board name.
 - Use the **note-search skill** for prior design docs/RCAs on the same area.
 
 ### 2. Decompose into requirements
@@ -131,16 +132,13 @@ expensive part, don't write 20 then rework them.
 - Write each body with the **ticket-description skill** (story / bug / task shape). Its rules hold:
   never invent requirements, `> TODO: confirm …` for minor unknowns. Each body carries its `R#`s
   and `Parent: #<id>` when splitting a ticket, and only the slice of parent ACs it satisfies.
-- FE/mobile tickets with a Claude Design source: invoke the **design-shot skill** per ticket for
-  the screen (and the states its ACs name — error, loading, empty) and, where the ticket covers only
-  part of a screen, a crop of that part. Each shot becomes a row of the ticket's **Design** section
-  (ticket-description owns the table; design-shot supplies the rows, image embedded once uploaded).
+- FE/mobile tickets with a Claude Design source: one row of the ticket's **Design** section per
+  screen (and per state its ACs name — error, loading, empty), Preview holding the canvas link +
+  board name; ticket-description owns the table shape.
 - Save bodies to the scratchpad (one file per ticket) so they can be passed by path.
 - Write mode → confirm first:
   > "Create N tickets in <project>, linked to #<parent>? (parent description unchanged)"
   On explicit yes, create via `references/tracker-cli.md`, link to the parent, report every URL.
-  Design screenshots upload with it (GitLab, via design-shot's upload step) — mention the image
-  count in the confirmation.
   Updating the parent (child checklist) needs its own yes.
 - Not write mode → print bodies in fenced blocks and offer creation in one line.
 
