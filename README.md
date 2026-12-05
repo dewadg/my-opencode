@@ -24,12 +24,13 @@ project adds `mcp.servers`.
 
 ## Agents
 
-Subagents OpenCode delegates to via the `subagent` tool. Each file is frontmatter (description,
-mode, permissions, optional model/color) plus a system prompt. The filename is the agent ID.
+Agent definitions: primaries are selected in the agent switcher, subagents are called through the
+`subagent` tool. Each file is frontmatter (description, mode, permissions, optional model/color) plus
+a system prompt. The filename is the agent ID.
 
 Models are pinned centrally in the example's top-level `model` and `agents` blocks, in the native V2
 object form (`providerID`, `model`, `variant`), so no agent file carries a `model` field; an agent
-left out of `agents` runs on the session model. Only `code-reviewer` (`high`) and
+left out of `agents` runs on the session model. Only `code-reviewer` and `ui-designer` (`high`) and
 `architect-reviewer` (`max`) get a bigger variant — the rest run `low`.
 
 | Agent | Use for |
@@ -46,6 +47,7 @@ left out of `agents` runs on the session model. Only `code-reviewer` (`high`) an
 | `qa-eng` | Versatile QA — BE endpoints via hurl (hurl-write / hurl-run), FE/UI via chrome-devtools MCP, plus test strategy, automation, quality metrics |
 | `react-eng` | React 18+ performance, state management, component architecture |
 | `security-auditor` | Security audits, vulnerability analysis, compliance gaps |
+| `ui-designer` (primary) | UI/UX design — research, IA, flows, wireframes, prototypes, design systems, WCAG 2.1 AA/AAA specs; assess → plan → iterate with a report per stage |
 | `vue-eng` | Vue 3 Composition API, reactivity, Nuxt 3 |
 
 Claude Code's `tools:`, `skills:`, `mcpServers:`, and `model: sonnet|opus|haiku` fields have no V2
@@ -58,7 +60,7 @@ Current model mapping — Flash only, effort as the dial:
 
 | Tier | Model | Agents |
 |---|---|---|
-| Main / important | `deepseek/deepseek-flash#high` | `architect-reviewer`, `code-reviewer`, `compliance-auditor`, `db-admin`, `security-auditor` |
+| Main / important | `deepseek/deepseek-flash#high` | `architect-reviewer`, `code-reviewer`, `compliance-auditor`, `db-admin`, `security-auditor`, `ui-designer` |
 | Common | `deepseek/deepseek-flash#low` | `api-documenter`, `code-diver`, `docker-eng`, `golang-eng`, `js-eng`, `qa-eng`, `react-eng`, `vue-eng` |
 
 The default primary and the per-agent pins live in the global `~/.config/opencode/opencode.json`;
