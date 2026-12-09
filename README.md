@@ -30,8 +30,8 @@ a system prompt. The filename is the agent ID.
 
 Models are pinned centrally in the example's top-level `model` and `agents` blocks, in the native V2
 object form (`providerID`, `model`, `variant`), so no agent file carries a `model` field; an agent
-left out of `agents` runs on the session model. Only `code-reviewer` and `ui-designer` (`high`) and
-`architect-reviewer` (`max`) get a bigger variant — the rest run `low`.
+left out of `agents` runs on the session model. Only `code-reviewer`, `ui-designer` and
+`marketing-lead` (`high`) and `architect-reviewer` (`max`) get a bigger variant — the rest run `low`.
 
 | Agent | Use for |
 |---|---|
@@ -44,6 +44,7 @@ left out of `agents` runs on the session model. Only `code-reviewer` and `ui-des
 | `docker-eng` | Designing, building, running, optimizing containers |
 | `golang-eng` | Go services, concurrency, cloud-native systems |
 | `js-eng` | Modern JavaScript — browser, Node.js, Bun, full-stack |
+| `marketing-lead` (primary) | Marketing pitch for your own software — read the codebase for user-visible features, turn them into evidence-backed positioning, landing copy and page structure; assess → position → produce with a report per stage |
 | `qa-eng` | Versatile QA — BE endpoints via hurl (hurl-write / hurl-run), FE/UI via chrome-devtools MCP, plus test strategy, automation, quality metrics |
 | `react-eng` | React 18+ performance, state management, component architecture |
 | `security-auditor` | Security audits, vulnerability analysis, compliance gaps |
@@ -60,7 +61,7 @@ Current model mapping — Flash only, effort as the dial:
 
 | Tier | Model | Agents |
 |---|---|---|
-| Main / important | `deepseek/deepseek-flash#high` | `architect-reviewer`, `code-reviewer`, `compliance-auditor`, `db-admin`, `security-auditor`, `ui-designer` |
+| Main / important | `deepseek/deepseek-flash#high` | `architect-reviewer`, `code-reviewer`, `compliance-auditor`, `db-admin`, `marketing-lead`, `security-auditor`, `ui-designer` |
 | Common | `deepseek/deepseek-flash#low` | `api-documenter`, `code-diver`, `docker-eng`, `golang-eng`, `js-eng`, `qa-eng`, `react-eng`, `vue-eng` |
 
 The default primary and the per-agent pins live in the global `~/.config/opencode/opencode.json`;
@@ -140,6 +141,17 @@ and rules for both the `code` skill and a `task-graph` apply.
 | `pr-description` | PR/MR description bodies from the branch diff, emoji-sectioned template |
 
 Both produce description text only — they never create the ticket or open the PR.
+
+### Marketing
+
+| Skill | Use for | Not for |
+|---|---|---|
+| `product-marketing` | Create or maintain the product marketing context doc — ICP, positioning, competitors, customer language, brand voice | Drafting copy (`copywriting`); page hierarchy and navigation (`site-architecture`) |
+| `copywriting` | Write or rewrite page copy — homepage, landing, pricing, feature — and choose the headline or message; diagnose and edit an existing draft | Line-by-line polish of finished copy; email, popup, or ad copy; the offer underneath |
+| `site-architecture` | Plan or restructure a site — page hierarchy, navigation, URL structure, internal linking, builder choice and migrations | XML sitemaps and technical SEO (`seo-audit`); structured data markup; the page copy itself (`copywriting`) |
+
+Adapted from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills), MIT —
+see the [upstream LICENSE](https://github.com/coreyhaines31/marketingskills/blob/main/LICENSE).
 
 ### Release & ops
 

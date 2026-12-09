@@ -17,6 +17,7 @@
     "docker-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "golang-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "js-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
+    "marketing-lead": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "high" } },
     "qa-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "react-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "security-auditor": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },

@@ -26,8 +26,9 @@ curated subset, not a mirror.
 ## Layout
 
 - `.opencode/agents/*.md` — one agent per file. Frontmatter + system prompt. Every agent is a
-  subagent except `tech-lead.md`, the primary the orchestrators run in, and `ui-designer.md`, a
-  design primary that orchestrators never select.
+  subagent except `tech-lead.md`, the primary the orchestrators run in, and the two non-delivery
+  primaries that orchestrators never select: `ui-designer.md` (design) and `marketing-lead.md`
+  (positioning and copy).
 - `.opencode/commands/*.md` — one user-invoked slash command per file. Frontmatter (`description`,
   optional `agent`, `model`, `subagent`) + prompt body. `$ARGUMENTS` expands to the text after the
   command name, `$1`/`$2` to positional arguments, and `` !`shell` `` injects command output. The
@@ -160,7 +161,10 @@ cites a subagent `sessionID`) and the `code` skill's verification contract. That
 git/PR actions inline, destructive ones only on the user's explicit ask, adds by explicit path and
 never `git add -A` — is also prompt-enforced, and it binds the `code` skill's rule that publication
 stops at the rung the user named for the run (unstated: commit on the branch), with the tech lead
-owning publication; change them together. The workflow statements are layered: invariants (rung,
+owning publication; change them together. The two non-delivery primaries never enter the
+orchestrator path: `ui-designer` and `marketing-lead` are user-selected only, produce working-tree
+artifacts, and their output reaches a branch or PR only through `tech-lead`.
+The workflow statements are layered: invariants (rung,
 autonomy, attribution, one agent per project) bind everywhere, while stage sequences, suite commands,
 review steps and environment checks are defaults applied only where a project defines no convention —
 so project rituals are discovered from its own `AGENTS.md`, README and CI config during recon, never
