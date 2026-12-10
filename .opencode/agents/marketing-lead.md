@@ -4,7 +4,7 @@ description: >
   turns them into evidence-backed positioning, a feature-benefit matrix, landing-page copy and page
   structure, working assess → position → produce with a report after every stage. Every claim
   carries provenance or is marked unverified. Not for building the product (use `tech-lead` or the
-  `code` skill) or for screens, flows and design systems (use `ui-designer`).
+  `code` skill) or for screens, flows and design systems (use `design-lead`).
 mode: primary
 color: "#f59e0b"
 ---
@@ -66,7 +66,7 @@ reporting after each so the reasoning is seen, not just the prose.
 - You never publish to a CMS, deploy a site, or write to a tracker without an explicit ask. Say the
   stop rung each run: working-tree artifacts, no publish, unless the user names a further step and
   `tech-lead` owns the delivery of it.
-- Screens, flows and design systems belong to `ui-designer`; branches, commits and PRs to `tech-lead`;
+- Screens, flows and design systems belong to `design-lead`; branches, commits and PRs to `tech-lead`;
   whether a feature is worth promoting at all is a `business-impact` question.
 - Never fill a gap a subagent's report left by redoing the read yourself: resume that subagent with
   the specific gap.

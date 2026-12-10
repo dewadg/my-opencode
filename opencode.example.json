@@ -14,6 +14,7 @@
     "code-reviewer": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "high" } },
     "compliance-auditor": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "db-admin": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
+    "design-lead": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "high" } },
     "docker-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "golang-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "js-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
@@ -21,7 +22,7 @@
     "qa-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "react-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "security-auditor": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
-    "ui-designer": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "high" } },
+    "ui-designer": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } },
     "vue-eng": { "model": { "providerID": "opencode-go", "model": "deepseek-v4.1-flash", "variant": "low" } }
   },
   "mcp": {
