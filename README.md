@@ -30,8 +30,13 @@ a system prompt. The filename is the agent ID.
 
 Models are pinned centrally in the example's top-level `model` and `agents` blocks, in the native V2
 object form (`providerID`, `model`, `variant`), so no agent file carries a `model` field; an agent
-left out of `agents` runs on the session model. Only `code-reviewer`, `ui-designer` and
+left out of `agents` runs on the session model. Only `design-lead`, `code-reviewer` and
 `marketing-lead` (`high`) and `architect-reviewer` (`max`) get a bigger variant — the rest run `low`.
+
+`design-lead` is the design fan-out primary: it settles tokens and the component contract, then
+briefs independent `ui-designer` subagents in parallel and compiles their reports. A brief covers one
+unit — produce an artifact or validate one check — so the lead keeps standards and aggregation, and
+each subagent's work stays attributable to its own session.
 
 | Agent | Use for |
 |---|---|
@@ -41,6 +46,7 @@ left out of `agents` runs on the session model. Only `code-reviewer`, `ui-design
 | `code-diver` | Read-only codebase exploration — trace call flow (call-graph tree), locate symbols (file:line table); spawned by the `analyze` and `investigate` commands for code reading, escalates to a specialist on a stack-semantic gap |
 | `compliance-auditor` | GDPR / CCPA obligations, data practices, privacy gaps |
 | `db-admin` | Query performance, HA architecture, disaster recovery |
+| `design-lead` (primary) | Design standards and parallel design work — tokens, component contracts, stage board, briefs; fans independent units out to `ui-designer` and compiles specs and audit findings |
 | `docker-eng` | Designing, building, running, optimizing containers |
 | `golang-eng` | Go services, concurrency, cloud-native systems |
 | `js-eng` | Modern JavaScript — browser, Node.js, Bun, full-stack |
@@ -48,7 +54,7 @@ left out of `agents` runs on the session model. Only `code-reviewer`, `ui-design
 | `qa-eng` | Versatile QA — BE endpoints via hurl (hurl-write / hurl-run), FE/UI via chrome-devtools MCP, plus test strategy, automation, quality metrics |
 | `react-eng` | React 18+ performance, state management, component architecture |
 | `security-auditor` | Security audits, vulnerability analysis, compliance gaps |
-| `ui-designer` (primary) | UI/UX design — research, IA, flows, wireframes, prototypes, design systems, WCAG 2.1 AA/AAA specs; assess → plan → iterate with a report per stage |
+| `ui-designer` | One design unit on a brief — research, IA, flows, wireframes, prototypes, component specs, WCAG audits measured with the design MCP servers |
 | `vue-eng` | Vue 3 Composition API, reactivity, Nuxt 3 |
 
 Claude Code's `tools:`, `skills:`, `mcpServers:`, and `model: sonnet|opus|haiku` fields have no V2
@@ -61,8 +67,8 @@ Current model mapping — Flash only, effort as the dial:
 
 | Tier | Model | Agents |
 |---|---|---|
-| Main / important | `deepseek/deepseek-flash#high` | `architect-reviewer`, `code-reviewer`, `compliance-auditor`, `db-admin`, `marketing-lead`, `security-auditor`, `ui-designer` |
-| Common | `deepseek/deepseek-flash#low` | `api-documenter`, `code-diver`, `docker-eng`, `golang-eng`, `js-eng`, `qa-eng`, `react-eng`, `vue-eng` |
+| Main / important | `deepseek/deepseek-flash#high` | `architect-reviewer`, `code-reviewer`, `compliance-auditor`, `db-admin`, `design-lead`, `marketing-lead`, `security-auditor` |
+| Common | `deepseek/deepseek-flash#low` | `api-documenter`, `code-diver`, `docker-eng`, `golang-eng`, `js-eng`, `qa-eng`, `react-eng`, `ui-designer`, `vue-eng` |
 
 The default primary and the per-agent pins live in the global `~/.config/opencode/opencode.json`;
 the repo ships no project config.

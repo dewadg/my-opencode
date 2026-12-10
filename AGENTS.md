@@ -27,8 +27,8 @@ curated subset, not a mirror.
 
 - `.opencode/agents/*.md` — one agent per file. Frontmatter + system prompt. Every agent is a
   subagent except `tech-lead.md`, the primary the orchestrators run in, and the two non-delivery
-  primaries that orchestrators never select: `ui-designer.md` (design) and `marketing-lead.md`
-  (positioning and copy).
+  primaries that orchestrators never select: `design-lead.md` (design standards, fans work out to
+  `ui-designer`) and `marketing-lead.md` (positioning and copy).
 - `.opencode/commands/*.md` — one user-invoked slash command per file. Frontmatter (`description`,
   optional `agent`, `model`, `subagent`) + prompt body. `$ARGUMENTS` expands to the text after the
   command name, `$1`/`$2` to positional arguments, and `` !`shell` `` injects command output. The
@@ -76,9 +76,10 @@ every agent; a skill's instructions can say which agent is expected to use it.
 Subagent models are pinned centrally, not per file: every agent here omits `model` from its
 frontmatter and takes one from the `agents` block of the global
 `~/.config/opencode/opencode.json` (`#low` for producers and explorers, `#high` for reviewers,
-auditors and advisors). The repo ships no project `opencode.json`, so a session in this directory
-inherits the global config. Switch every subagent's model by editing that block — OpenCode reloads
-config on save. Without a block, copied agents inherit the parent session model instead.
+auditors, advisors and the non-delivery primaries). The repo ships no project `opencode.json`, so a
+session in this directory inherits the global config. Switch every subagent's model by editing that
+block — OpenCode reloads config on save. Without a block, copied agents inherit the parent session
+model instead.
 
 Body convention across agents: a role paragraph, then phased workflow sections — no standalone
 "When invoked" list, which belongs inside the workflow. Each rule is stated once; restatements are
@@ -162,8 +163,14 @@ git/PR actions inline, destructive ones only on the user's explicit ask, adds by
 never `git add -A` — is also prompt-enforced, and it binds the `code` skill's rule that publication
 stops at the rung the user named for the run (unstated: commit on the branch), with the tech lead
 owning publication; change them together. The two non-delivery primaries never enter the
-orchestrator path: `ui-designer` and `marketing-lead` are user-selected only, produce working-tree
+orchestrator path: `design-lead` and `marketing-lead` are user-selected only, produce working-tree
 artifacts, and their output reaches a branch or PR only through `tech-lead`.
+`design-lead` is the one fan-out primary: it settles the token and component contract before any
+screen, then briefs independent `ui-designer` subagents in parallel — one unit per brief, disjoint
+paths, produce or validate in a fresh session — and verifies their reports by reading, never by
+redoing the design. Its spot checks are labelled as such; a cited measurement belongs to the
+subagent that produced it.
+
 The workflow statements are layered: invariants (rung,
 autonomy, attribution, one agent per project) bind everywhere, while stage sequences, suite commands,
 review steps and environment checks are defaults applied only where a project defines no convention —
